@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BS_STYLE_IMG FORM</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+
+<body>
+    <div class="main-container">
+        <aside class="sidebar">
+            <h3>BS_STYLE_IMG</h3>
+
+            <nav>
+                <a href="http://localhost:9505/" class="sidebar-link">
+                    Entry Style Images
+                </a>
+                <a href="http://localhost:9509/" class="sidebar-link">
+                    View Style Images
+                </a>
+            </nav>
+        </aside>
+
+        <h1>Entry Style Images</h1>
+
+        <div class="form-container color-view-container">
+            <h2 style="border-left: 4px solid rgb(58, 104, 255); padding-left: 10px;">BS_STYLE_IMG_H</h2>
+            <div class="form-row">
+                <div class="input-group">
+                    <label for="style">Style</label>
+                    <input type="text" id="style" placeholder="style" />
+                </div>
+
+                <div class="input-group">
+                    <label for="season">Season</label>
+                    <input type="text" id="season" placeholder="season" />
+                </div>
+
+                <div class="input-group">
+                    <label for="customer">Customer</label>
+                    <input type="text" id="customer" placeholder="customer" readonly />
+                </div>
+
+                <div class="input-group">
+                    <label for="qtycust">QTY Cust</label>
+                    <input type="number" id="qtycust" placeholder="qtycust" readonly />
+                </div>
+
+                <div class="input-group">
+                    <label for="txndate">Txn Date</label>
+                    <input type="text" id="txndate" placeholder="txndate" readonly />
+                </div>
+
+                <div class="input-group">
+                    <label for="status">Status</label>
+                    <select id="status">
+                        <option value="A">Active</option>
+                        <option value="C">Cancel</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="remark">Remark</label>
+                    <input type="text" id="remark" placeholder="remark" />
+                </div>
+
+                <div class="input-group button-group">
+                    <label>&nbsp;</label>
+                    <button type="button" class="button" onclick="onrun()"><i class="fa-solid fa-magnifying-glass"
+                            style="margin-right:6px;"></i> SEARCH</button>
+                </div>
+            </div>
+            <small style="font-size: 0.8em; color: #ff0505;">* จำเป็นต้องกรอกข้อมูล Style และ Season</small>
+            <small style="font-size: 0.8em; color: #e29b00;">* คลิกปุ่ม SEARCH หรือกด Enter ที่ Style, Season เพื่อค้นหา</small>
+        </div>
+
+        <div class="form-container color-view-container">
+            <div class="form-header">
+                <h2 style="border-left: 4px solid rgb(58, 104, 255); padding-left: 10px;">Images</h2>
+                <div class="btn-group">
+                    <button class="btn-insert" id="btn-insert" style="display:none;" onclick="insertData()"><i
+                            class="fa-solid fa-floppy-disk" style="margin-right:6px;"></i> SAVE</button>
+                    <button class="btn-delete" id="btn-delete" style="display:none;" onclick="DeleteData()">
+                        <i class="fa-solid fa-trash" style="margin-right:6px;"></i>
+                        DELETE</button>
+                </div>
+            </div>
+            <p>เลือกรูปภาพ Images :</p>
+            <div class="form-split">
+                <div class="form-left">
+                    <div class="form-row">
+                        <div class="form-vertical">
+                            <div class="input-group">
+                                <label for="typeimg">Type</label>
+                                <input type="text" id="typeimg" value="IMG" readonly />
+                            </div>
+                            <!-- <div class="input-group">
+                                     <label for="imageUpload">เลือกรูปภาพ: </label> 
+                                </div> -->
+
+                            <div id="fileListIMG" class="file-list"></div>
+                        </div>
+
+                        <div class="divider"></div>
+
+                        <div class="form-right">
+
+                            <div class="image-upload-grid img-grid">
+                                <input type="file" id="imageUpload" accept="image/*" multiple disabled style="display:none">
+                                <div class="upload-box"><span>+</span></div>
+                                <div class="upload-box"><span>+</span></div>
+                                <div class="upload-box"><span>+</span></div>
+                                <div class="upload-box"><span>+</span></div>
+                                <!-- <div id="imagePreviewContainer" style="display: flex; flex-wrap: wrap;"></div> -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-container color-view-container">
+            <div class="form-header">
+                <h2 style="border-left: 4px solid rgb(58, 104, 255); padding-left: 10px;">Sketchs</h2>
+            </div>
+            <p>เลือกรูปภาพ Sketchs :</p>
+            <div class="form-split">
+                <div class="form-left">
+                    <div class="form-row">
+                        <div class="form-vertical">
+                            <div class="input-group">
+                                <label for="typesketch">Type</label>
+                                <input type="text" id="typesketch" value="SKETCH" readonly />
+                            </div>
+                            <div id="fileListSKETCH" class="file-list"></div>
+                        </div>
+
+                        <div class="divider"></div>
+
+                        <div class="form-right">
+                            <div class="image-upload-grid sketch-grid">
+                                <input type="file" id="sketchUpload" accept="image/*" multiple style="display:none">
+                                <div class="upload-box"><span>+</span></div>
+                                <div class="upload-box"><span>+</span></div>
+                                <div class="upload-box"><span>+</span></div>
+                                <div class="upload-box"><span>+</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="imageModal">
+        <img id="modalImage" src="">
+
+        <div id="modalFilename"></div>
+        <div id="modalHint">คลิกด้านนอกเพื่อปิด !!</div>
+    </div>
+    <script src="/js/app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</body>
+
+</html>

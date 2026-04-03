@@ -1,0 +1,18 @@
+{
+  "name": "bs_style_img",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "start": "set PATH=C:\\oracle\\instantclient_11_2;%PATH% && node server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "multer": "^2.0.2",
+    "oracledb": "^5.5.0",
+    "sweetalert2": "^11.26.3"
+  }
+}
